@@ -37,6 +37,30 @@ section[id]{scroll-margin-top:80px}
   .hero{padding:40px 0 48px !important}
   main,footer>div{padding-left:20px !important;padding-right:20px !important}
 }
+.vs{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);margin-bottom:16px;border-radius:26px;overflow:hidden;background:#05070f;color:#f5f5f2}
+.vs-text{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:52px 12px 52px 52px}
+.vs-badge{padding:6px 12px;border-radius:999px;background:rgba(169,171,245,.16);color:#c5c6fa;font-size:13px;font-weight:600}
+.vs h3{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(36px,4vw,48px);line-height:1.05;letter-spacing:-.02em}
+.vs-lead{margin:0;max-width:540px;font-size:17px;line-height:1.6;color:#c9cad3}
+.vs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+.vs li{font-size:14px;line-height:1.5;color:#a9aab6}
+.vs li b{display:block;margin-bottom:2px;font-size:15px;font-weight:600;color:#f5f5f2}
+.vs-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.vs-acts a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none}
+.vs-go{background:#f5f5f2;color:#17171a}.vs-go:hover{background:#fff;color:#17171a}
+.vs-sky{border:1px solid #3a3c4d;color:#f5f5f2}.vs-sky:hover{border-color:#f5f5f2;color:#f5f5f2}
+.vs a:focus-visible{outline:3px solid #a9abf5;outline-offset:2px}
+.vs-pic{position:relative;min-height:340px}
+.vs-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%);mask-image:linear-gradient(90deg,transparent,#000 28%)}
+.vs-credit{position:absolute;right:16px;bottom:12px;font-size:12px;color:#b9b9c0;text-shadow:0 1px 3px #000}
+.vs-credit a{color:inherit}
+@media (max-width:860px){
+  .vs{grid-template-columns:minmax(0,1fr)}
+  .vs-pic{order:-1;min-height:0;aspect-ratio:4/3;max-height:420px;width:100%}
+  .vs-pic img{-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+  .vs-text{padding:20px 24px 32px}
+}
+@media (max-width:480px){.vs ul{grid-template-columns:minmax(0,1fr);gap:14px}.vs-acts,.vs-acts a{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -225,11 +249,28 @@ section[id]{scroll-margin-top:80px}
     <!-- LAB -->
     <section id="lab" style="padding: 112px 0 0">
       <span style="display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #3b3fd8; margin-bottom: 12px">Lab</span>
+      <article class="vs" aria-labelledby="vs-title">
+        <div class="vs-text">
+          <span class="vs-badge">Personal project</span>
+          <h3 id="vs-title">Volt Space</h3>
+          <p class="vs-lead">My own space website, all in Bangla. See what is above your own rooftop tonight, follow satellites around a 3D Earth, or build a rocket and fly it to stop an asteroid. It all runs in the browser.</p>
+          <ul>
+            <li><b>3D night sky</b>Stars, planets, 88 constellations and the space station, seen from where you are.</li>
+            <li><b>Earth and satellites</b>More than 1,000 satellites, each shown where it is right now.</li>
+            <li><b>Rocket lab and missions</b>Choose the parts, test them with real rocket maths, then fly.</li>
+            <li><b>Space encyclopedia</b>Articles on the Sun and the planets, with their sources.</li>
+          </ul>
+          <div class="vs-acts">
+            <a class="vs-go" href="https://voltspace.space">Visit voltspace.space</a>
+            <a class="vs-sky" href="https://voltspace.space/sky/">Open the 3D sky</a>
+          </div>
+        </div>
+        <div class="vs-pic">
+          <img src="volt-space.jpg" alt="Volt Space's 3D Earth with Dhaka marked and satellites in orbit around it" width="900" height="690" loading="lazy">
+          <span class="vs-credit">Earth images: <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>, CC BY 4.0</span>
+        </div>
+      </article>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
-        <a class="lift" href="https://voltspace.space" aria-label="Volt Space (opens voltspace.space)" style="display: flex; align-items: center; gap: 18px; padding: 22px; background: #ffffff; border: 1px solid #e4e4df; border-radius: 18px; text-decoration: none; color: #17171a">
-          <span style="flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px; background: #17171a; color: #a9abf5; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><ellipse cx="12" cy="12" rx="10.5" ry="3.2" transform="rotate(-22 12 12)"></ellipse></svg></span>
-          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Volt Space</span><span style="font-size: 14px; color: #5b5b63">A 3D sky and space missions, in Bangla</span></span>
-        </a>
         <a class="lift" href="play.html" style="display: flex; align-items: center; gap: 18px; padding: 22px; background: #ffffff; border: 1px solid #e4e4df; border-radius: 18px; text-decoration: none; color: #17171a">
           <span style="flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px; background: #fdf0e4; color: #b45309; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="3" rx="1"></rect><rect x="10" y="4" width="5" height="3" rx="1"></rect><rect x="17" y="4" width="4" height="3" rx="1"></rect><circle cx="12" cy="14" r="2"></circle><path d="M8 20h8"></path></svg></span>
           <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Play DX Ball</span><span style="font-size: 14px; color: #5b5b63">My C++ course project, rebuilt for the browser</span></span>
